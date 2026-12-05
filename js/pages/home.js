@@ -1,5 +1,6 @@
 import {
   CONFIG,
+  FetchError,
   parseCSV,
   fetchWithTimeout,
   createState,
@@ -166,7 +167,8 @@ export function initCalendar() {
       )
       .sort(
         (a, b) =>
-          a.start.localeCompare(b.start) || (a.type === "lomba" ? -1 : 1),
+          a.start.localeCompare(b.start) ||
+          Number(b.type === "lomba") - Number(a.type === "lomba"),
       );
     if (!monthEvents.length) {
       agenda.append(createState("empty", "Tidak ada agenda pada bulan ini."));
@@ -195,11 +197,11 @@ export function initCalendar() {
     }
   }
   document.querySelector("#prevMonthBtn").addEventListener("click", () => {
-    currentDate.setMonth(currentDate.getMonth() - 1);
+    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
     render();
   });
   document.querySelector("#nextMonthBtn").addEventListener("click", () => {
-    currentDate.setMonth(currentDate.getMonth() + 1);
+    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
     render();
   });
   render();

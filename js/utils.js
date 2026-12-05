@@ -10,6 +10,10 @@ export const CONFIG = {
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vT_1Saug5gRlQ-rt4es9uVEVvJ-R-6hRetoCW1XnRsUwALiAYc99TcMbQ6pTIxDM6rfGvT7viaxg7BC/pub?output=csv",
   archiveUrl:
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vQLeaIeZ0MCstl7d-KmZrMCpizChnrAvNaLIEmRCL8RxF0YvHRiNaxpZ0Adqaew6eHN-bj0SBVlZL2q/pub?gid=0&single=true&output=csv",
+  // Google Sheets "Database Info Kegiatan" (seminar, sertifikasi, dan kegiatan lain).
+  // Kolom yang dikenali: lihat data/info-kegiatan.csv. Lomba tetap memakai competitionUrl.
+  eventUrl:
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRX3LEY0G_X3vzNxDMhnZVii9AhfjAEYoUPJtTSKFwTH7PI5VhrJGBdbfBKtD45ahYV7KC2NAPxeA2s/pubhtml",
   calendarUrl:
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvtEoAsEAi6On8t16DKSusYyR54b4TLM7C2Vb7DbMvFQALQdl2Irg98wOoSxJifp65WQWfRyq61wxG/pubhtml?gid=0&single=true",
   instagramUrl:
@@ -17,6 +21,7 @@ export const CONFIG = {
 };
 export const ALLOWED_HOSTS = [
   "google.com",
+  "forms.gle",
   "googleusercontent.com",
   "gstatic.com",
   "pknstan.ac.id",

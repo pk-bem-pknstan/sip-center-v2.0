@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Info Lomba Akademik</title>
+    <title>Info Event | Lomba, Seminar &amp; Sertifikasi</title>
     <meta
       name="description"
-      content="Cari dan filter informasi lomba terbaru untuk mahasiswa PKN STAN berdasarkan kategori, status, dan periode."
+      content="Info lomba, seminar, workshop, dan sertifikasi terbaru untuk mahasiswa PKN STAN lengkap dengan deadline pendaftaran."
     />
     <meta name="theme-color" content="#19485f" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Portal Info Lomba Mahasiswa - BEM PKN STAN"
+      content="Info Event - BEM PKN STAN"
     />
     <meta
       property="og:description"
-      content="Informasi lomba terbaru untuk mahasiswa PKN STAN."
+      content="Lomba, seminar, dan sertifikasi terbaru untuk mahasiswa PKN STAN."
     />
     <meta property="og:url" content="https://sip-center.netlify.app/info-lomba.html" />
     <link rel="canonical" href="https://sip-center.netlify.app/info-lomba.html" />
@@ -34,7 +34,7 @@
     <script type="module" src="./js/script.js?v=20260709-mobile-header-footer-corrected"></script>
     <link rel="icon" type="image/x-icon" href="./image/PK.ico" />
   </head>
-  <body data-page="competitions">
+  <body data-page="events">
     <div data-include="header"></div>
     <section class="hero">
       <div class="hero-decor" aria-hidden="true">
@@ -77,93 +77,99 @@
 
       <div class="container hero-content">
         <div class="glass-badge">Sinergi Informasi Pendidikan</div>
-        <h1 class="hero-title">Portal Info Lomba</h1>
+        <h1 class="hero-title">Portal Info Event</h1>
         <p class="hero-subtitle">
-          Temukan kompetisi terbaik untuk mengembangkan potensimu.
-          Berpartisipasi, raih prestasi, dan jadikan dirimu juara selanjutnya!
+          Lomba, seminar, dan sertifikasi dalam satu tempat. Perhatikan
+          kegiatan yang ditandai kuning, deadline-nya sebentar lagi!
         </p>
       </div>
     </section>
     <main class="main-section">
       <div class="container">
-        <section class="glass-card" aria-labelledby="competition-heading">
-          <h2 class="visually-hidden" id="competition-heading">
-            Eksplorasi lomba
-          </h2>
-          <div class="toolbar competition-toolbar">
-            <div class="field">
-              <label for="competition-search"
-                >Cari lomba atau penyelenggara</label
-              ><input
-                class="input"
-                id="competition-search"
-                type="search"
-                placeholder="Cari nama lomba atau penyelenggara..."
-              />
-            </div>
-            <div class="filter-group">
-              <button
-                class="filter-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="status-filter-panel"
-              >
-                <span id="status-filter-label">Status: Semua</span
-                ><span aria-hidden="true">&#9662;</span>
-              </button>
-              <div class="filter-panel" id="status-filter-panel" hidden></div>
-            </div>
-            <div class="filter-group">
-              <button
-                class="filter-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="category-filter-panel"
-              >
-                <span id="category-filter-label">Kategori: Semua</span
-                ><span aria-hidden="true">&#9662;</span>
-              </button>
-              <div class="filter-panel" id="category-filter-panel" hidden></div>
-            </div>
-            <div class="filter-group">
-              <button
-                class="filter-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="month-filter-panel"
-              >
-                <span id="month-filter-label">Periode: Semua</span
-                ><span aria-hidden="true">&#9662;</span>
-              </button>
-              <div class="filter-panel" id="month-filter-panel" hidden></div>
-            </div>
-            <div class="select-field">
-              <label for="competition-sort">Urutkan deadline</label
-              ><select class="select" id="competition-sort">
-                <option value="asc">Terdekat</option>
-                <option value="desc">Terlama</option>
-              </select>
-            </div>
-          </div>
-          <div class="result-bar">
-            <h2 class="section-heading">Eksplorasi Lomba</h2>
-            <span class="result-count" id="competition-count" aria-live="polite"
-              >0 lomba</span
-            >
-          </div>
+        <section class="glass-card event-panel" aria-labelledby="event-heading">
           <div
-            class="data-grid"
-            id="competitions-grid"
-            aria-live="polite"
+            class="event-tabs"
+            id="event-tabs"
+            role="tablist"
+            aria-label="Jenis informasi"
           ></div>
-          <div class="pagination" id="competition-pagination" hidden>
-            <button class="btn btn-secondary" type="button" id="prev-page">
-              Sebelumnya</button
-            ><span id="page-info" aria-live="polite">Halaman 1 dari 1</span
-            ><button class="btn btn-secondary" type="button" id="next-page">
-              Berikutnya
-            </button>
+
+          <div id="event-panel" role="tabpanel" aria-labelledby="event-tab-lomba">
+            <div class="event-controls">
+              <div class="event-search">
+                <label class="visually-hidden" for="event-search"
+                  >Cari judul atau penyelenggara</label
+                >
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input
+                  id="event-search"
+                  type="search"
+                  inputmode="search"
+                  enterkeyhint="search"
+                  autocomplete="off"
+                  placeholder="Cari judul atau penyelenggara..."
+                />
+                <button
+                  class="search-clear"
+                  id="search-clear"
+                  type="button"
+                  aria-label="Hapus pencarian"
+                  hidden
+                >
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <button
+                class="filter-btn"
+                id="filter-open"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="filter-sheet"
+              >
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                <span>Filter</span>
+                <span class="filter-badge" id="filter-badge" hidden>0</span>
+              </button>
+            </div>
+
+            <div
+              class="status-chips"
+              id="status-chips"
+              role="group"
+              aria-label="Filter status"
+            ></div>
+
+            <div class="active-filters" id="active-filters" hidden></div>
+
+            <div class="result-bar">
+              <div class="result-title">
+                <h2 class="section-heading" id="event-heading">Eksplorasi Lomba</h2>
+                <span class="result-count" id="event-count" aria-live="polite"
+                  >0 lomba</span
+                >
+              </div>
+              <label class="sort-control">
+                <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
+                <span class="visually-hidden">Urutkan</span>
+                <select id="event-sort">
+                  <option value="asc">Deadline terdekat</option>
+                  <option value="desc">Deadline terjauh</option>
+                </select>
+                <i class="fa-solid fa-chevron-down sort-chevron" aria-hidden="true"></i>
+              </label>
+            </div>
+
+            <div class="data-grid" id="events-grid" aria-live="polite"></div>
+            <div class="pagination" id="event-pagination" hidden>
+              <button class="btn btn-secondary" type="button" id="prev-page">
+                Sebelumnya</button
+              ><span id="page-info" aria-live="polite">Halaman 1 dari 1</span
+              ><button class="btn btn-secondary" type="button" id="next-page">
+                Berikutnya
+              </button>
+            </div>
           </div>
+
           <a class="back-link" href="./index.html">
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             <span>Kembali ke Beranda</span>
@@ -171,22 +177,58 @@
         </section>
       </div>
     </main>
+
     <div
-      class="modal"
-      id="competition-modal"
+      class="modal sheet-modal"
+      id="filter-sheet"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="competition-modal-title"
-      aria-describedby="competition-modal-description"
+      aria-labelledby="filter-sheet-title"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="modal-dialog sheet-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 id="filter-sheet-title">Filter</h2>
+            <p id="filter-sheet-sub">Persempit hasil pencarian.</p>
+          </div>
+          <button
+            class="modal-close"
+            type="button"
+            data-modal-close
+            aria-label="Tutup filter"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="modal-body sheet-body" id="filter-sheet-body"></div>
+        <div class="sheet-footer">
+          <button class="btn btn-secondary sheet-reset" id="sheet-reset" type="button">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Reset
+          </button>
+          <button class="btn sheet-apply" id="sheet-apply" type="button" data-modal-close>
+            Lihat hasil
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal"
+      id="event-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="event-modal-title"
+      aria-describedby="event-modal-description"
       aria-hidden="true"
       hidden
     >
       <div class="modal-dialog">
         <div class="modal-header">
           <div>
-            <h2 id="competition-modal-title">Detail Lomba</h2>
-            <p id="competition-modal-description">
-              Informasi lengkap kompetisi yang dipilih.
+            <h2 id="event-modal-title">Detail Kegiatan</h2>
+            <p id="event-modal-description">
+              Informasi lengkap kegiatan yang dipilih.
             </p>
           </div>
           <button
@@ -198,7 +240,7 @@
             &times;
           </button>
         </div>
-        <div class="modal-body" id="competition-modal-body"></div>
+        <div class="modal-body" id="event-modal-body"></div>
       </div>
     </div>
     <div data-include="footer"></div>

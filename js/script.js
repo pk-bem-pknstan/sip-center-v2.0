@@ -12,7 +12,7 @@ import {
   parseCalendarRows,
 } from "./pages/home.js";
 import { initServices } from "./pages/layanan.js";
-import { initCompetitions } from "./pages/info-lomba.js";
+import { initEvents } from "./pages/info-event.js";
 import { initRegulations } from "./pages/peraturan.js";
 import { initKTI } from "./pages/kti.js";
 import { initArchive } from "./pages/arsip-kegiatan.js";
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCalendar();
   initInstagramFeed();
   initServices();
-  initCompetitions();
+  initEvents();
   initRegulations();
   initKTI();
   initArchive();

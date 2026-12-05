@@ -56,6 +56,8 @@ export function initRegulations() {
       frame.title = `Pratinjau ${item.title}`;
       download.hidden = false;
       download.href = safeLink;
+      download.target = "_blank";
+      download.rel = "noopener noreferrer";
     }
     openModal(modal, opener);
   }

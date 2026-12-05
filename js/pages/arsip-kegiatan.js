@@ -6,6 +6,7 @@ import {
   fetchWithTimeout,
   getSafeUrl,
   parseCSV,
+  toISODate,
 } from "../utils.js";
 import { openModal } from "../shared.js";
 
@@ -194,9 +195,8 @@ export function initArchive() {
 
   function formatDate(value) {
     if (!value) return "Tanggal tidak dicantumkan";
-    const safe = /^\d{4}-\d{2}-\d{2}$/.test(value)
-      ? new Date(`${value}T00:00:00`)
-      : new Date(value);
+    const iso = toISODate(value);
+    const safe = iso ? new Date(`${iso}T00:00:00`) : new Date(value);
     if (Number.isNaN(safe.getTime())) return value;
     return new Intl.DateTimeFormat("id-ID", {
       day: "numeric",
@@ -209,14 +209,16 @@ export function initArchive() {
     if (!value) return "";
     const direct = String(value).match(/\b(20\d{2})\b/);
     if (direct) return direct[1];
+    const iso = toISODate(String(value));
+    if (iso) return iso.slice(0, 4);
     const parsed = new Date(value);
     return Number.isNaN(parsed.getTime()) ? "" : String(parsed.getFullYear());
   }
 
   function sortNewestFirst(items) {
     return [...items].sort((a, b) => {
-      const aTime = new Date(a.date || 0).getTime() || 0;
-      const bTime = new Date(b.date || 0).getTime() || 0;
+      const aTime = new Date(toISODate(a.date) || a.date || 0).getTime() || 0;
+      const bTime = new Date(toISODate(b.date) || b.date || 0).getTime() || 0;
       return bTime - aTime;
     });
   }

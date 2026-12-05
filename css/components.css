@@ -122,6 +122,7 @@
   min-width: 188px;
   min-height: 56px;
   padding: 0 28px;
+  white-space: nowrap;
   border-radius: 14px;
   font-size: 1rem;
   font-weight: 800;

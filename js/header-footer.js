@@ -37,7 +37,7 @@ export function initSharedIcons() {
     if (href.includes("lms.pknstan.ac.id")) return "fa-solid fa-folder-open";
     if (href.endsWith("layanan.html")) return "fa-solid fa-graduation-cap";
     if (href.endsWith("peraturan.html")) return "fa-solid fa-scale-balanced";
-    if (href.endsWith("info-lomba.html")) return "fa-solid fa-trophy";
+    if (href.endsWith("info-lomba.html")) return "fa-solid fa-bullhorn";
     if (href.endsWith("kti.html")) return "fa-solid fa-book-open";
     if (href.endsWith("index.html")) return "fa-solid fa-house";
     if (href.endsWith("pusat-studi.html")) return "fa-solid fa-lightbulb";
